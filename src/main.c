@@ -1,4 +1,4 @@
-// Shisha Network Ledger App — main APDU dispatcher
+// HCRN Ledger App — main APDU dispatcher
 //
 // BOLOS entry points:
 //   app_main()   ← called by the SDK after the app is launched
@@ -15,7 +15,7 @@ app_ctx_t G_ctx;
 void format_amount(char *out, size_t out_len, uint64_t atoms) {
     uint64_t whole = atoms / SHISHA_ATOMS_PER_COIN;
     uint64_t frac  = atoms % SHISHA_ATOMS_PER_COIN;
-    snprintf(out, out_len, "%llu.%06llu SHISHA",
+    snprintf(out, out_len, "%llu.%08llu coins",
              (unsigned long long)whole, (unsigned long long)frac);
 }
 
@@ -54,7 +54,7 @@ static void handle_apdu(volatile unsigned int *flags, volatile unsigned int *tx)
 
     case INS_GET_APP_NAME: {
         // Return the ASCII app name (no status word yet — added below).
-        static const char name[] = "Shisha";
+        static const char name[] = "HCRN";
         size_t n = sizeof(name) - 1;
         memcpy(G_io_apdu_buffer, name, n);
         *tx = n;

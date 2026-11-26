@@ -1,10 +1,10 @@
-// UX flows for the Shisha Ledger app
+// UX flows for the HCRN Ledger app
 //
 // Supports Nano S / Nano X / Nano S+ (bagl-based screens).
 // Stax / Flex (NBGL touchscreen) would require a separate NBGL implementation.
 //
 // Three flows:
-//   ux_idle_flow       — main menu: "Shisha Network" + "Quit"
+//   ux_idle_flow       — main menu: "HCRN" + "Quit"
 //   ux_sign_flow       — transaction confirmation: amount, fee, shard, recipient
 //   ux_get_pk_flow     — address display and confirmation
 
@@ -20,7 +20,7 @@ extern void user_action_get_pk_rejected(void);
 UX_STEP_NOCB(
     ux_idle_step_ready,
     nn,
-    { "Shisha Network", "ready" });
+    { "HCRN", "ready" });
 
 UX_STEP_NOCB(
     ux_idle_step_version,
@@ -46,8 +46,8 @@ void ui_idle(void) {
 //
 // Screens:
 //   1. "Review Transaction" header
-//   2. Total output amount ("Send X.XX SHISHA")
-//   3. Fee ("0.000100 SHISHA")
+//   2. Total output amount ("X.XXXXXXXX coins")
+//   3. Fee ("0.00010000 coins")
 //   4. Shard ("shard N")
 //   5. Signing round ("input K of N") — shown only for multi-input transactions
 //   6. Recipient / output summary (scrollable)

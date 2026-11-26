@@ -38,10 +38,10 @@ typedef struct {
     shisha_tx_t tx;
 
     // Human-readable display strings
-    char  total_out_str[32];  // e.g. "5.123456 SHISHA"
-    char  fee_str[32];        // e.g. "0.000100 SHISHA"
+    char  total_out_str[32];  // e.g. "5.12345678 coins"
+    char  fee_str[32];        // e.g. "0.00010000 coins"
     char  shard_str[12];      // "beacon" or "shard N" (see format_chain_label)
-    char  outputs_str[128];   // "2 output(s): 4.00 + 1.12 SHISHA"
+    char  outputs_str[128];   // "input 1 of 2"
     char  recipient_str[72];  // hex of first output recipient (scrollable)
 } app_ctx_t;
 
@@ -76,7 +76,7 @@ static inline void send_sw(volatile unsigned int *tx, uint16_t sw) {
     G_io_apdu_buffer[(*tx)++] = sw & 0xFF;
 }
 
-// Encode `value` (in atoms) as "X.XXXXXX SHISHA\0" into `out` (len >= 32).
+// Encode `value` (in atoms) as "X.XXXXXXXX coins\0" into `out` (len >= 32).
 void format_amount(char *out, size_t out_len, uint64_t atoms);
 
 // Encode `bytes` (len bytes) as lowercase hex into `out` (must be 2*len+1 bytes).

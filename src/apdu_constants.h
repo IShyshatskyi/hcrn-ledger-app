@@ -85,7 +85,7 @@
 // Maximum payload = 27 + 46×8 + 40×32 + 256 = 1931 bytes.
 // Streamed in 250-byte APDU chunks (8 chunks worst case).
 
-#define SHISHA_ATOMS_PER_COIN   1000000ULL
+#define SHISHA_ATOMS_PER_COIN   100000000ULL  // 10^8, as in genesis, the wallet and the faucet
 
 #define SHISHA_MAX_INPUTS       8
 #define SHISHA_MAX_OUTPUTS      32

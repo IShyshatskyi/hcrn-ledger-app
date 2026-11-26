@@ -39,6 +39,8 @@ jobs:
         run: |
           cc -std=c99 -Wall -Wextra -Werror -I src tests/host/test_sighash.c src/sighash.c src/payload.c -o host_test
           ./host_test
+      - name: Check displayed amounts
+        run: sh tests/host/test_amount.sh
 
   build:
     needs: host-test

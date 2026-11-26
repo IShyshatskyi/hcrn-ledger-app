@@ -149,15 +149,16 @@ static void test_v2_vectors(void) {
     else printf("ok   truncated extension refused\n");
 }
 
-// A full v2 payload, byte-identical to filament_app ledger.rs
+// A full payload, byte-identical to filament_app ledger.rs
 // payload_tests::v2_payload_layout_matches_device_test, through the parser:
-// must reproduce V8 (V3 at version 2).
+// must reproduce V3 (chain_id 1, TX-11 version 1). The host used to send version 2
+// here (FIL-HW-VER-1); the handler refuses anything but 1.
 static void test_v2_payload(void) {
     uint8_t p[27 + 46 + 40];
     memset(p, 0, sizeof(p));
     // header: chain(2) ver(1) lock(4) exp(4) input_index(4) n_in(4) n_out(4) n_ext(4)
     memset(p, 0, 27);
-    p[0] = 1; p[1] = 0; p[2] = 2;   // chain_id 1 (shard 0), tx_version 2
+    p[0] = 1; p[1] = 0; p[2] = 1;   // chain_id 1 (shard 0), tx_version 1 (TX-11)
     p[15] = 1;                // n_inputs
     p[19] = 1;                // n_outputs
     uint8_t *in = p + 27;
@@ -174,7 +175,7 @@ static void test_v2_payload(void) {
         printf("FAIL v2 payload did not parse\n"); failures++; return;
     }
     shisha_compute_sighash_v2(&tx, h);
-    check_hex("v2 payload -> V8", h, "6b295c3692527389e268448d59c29be251bcb7e70c7f8afd814908d02a5f208d");
+    check_hex("payload -> V3", h, "40c2e9fe25b385064a95c81b61f7baa129d617bcc0d5514b05953f55b6328f96");
 
     if (shisha_parse_payload(p, sizeof(p) - 1, &tx) == 0) {
         printf("FAIL short payload accepted\n"); failures++;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Shisha Ledger app using Ledger's official Docker builder.
+# Build the HCRN Ledger app using Ledger's official Docker builder.
 #
 # Usage:
 #   ./build.sh [nano_s | nano_x | nano_sp | stax]   (default: nano_s)

@@ -1,4 +1,4 @@
-# HCRN / Shisha Network — Ledger BOLOS application
+# HCRN — Ledger BOLOS application (folder and symbol names keep the old spelling)
 #
 # Build with Ledger’s app-builder image (see ./build.sh or GHA workflow):
 #   docker run --rm -v $(pwd):/app -w /app \
@@ -19,7 +19,7 @@ APPNAME = "HCRN"
 
 APPVERSION_M = 2
 APPVERSION_N = 0
-APPVERSION_P = 0
+APPVERSION_P = 1
 APPVERSION = "$(APPVERSION_M).$(APPVERSION_N).$(APPVERSION_P)"
 
 # Source uses APPVERSION_MAJOR/MINOR/PATCH (legacy names).
@@ -34,7 +34,7 @@ ICON_NANOS = glyphs/app_shisha_16px.bmp
 ICON_NANOX = glyphs/app_shisha_16px.bmp
 ICON_NANOSP = glyphs/app_shisha_16px.bmp
 
-# BIP32: m/44'/20000' — Shisha coin type
+# BIP32: m/44'/20000' — HCRN coin type (SLIP-0044 registration pending)
 CURVE_APP_LOAD_PARAMS = secp256k1
 PATH_APP_LOAD_PARAMS = "44'/20000'"
 

@@ -1,4 +1,4 @@
-// BIP32 derivation + Schnorr signing for the Shisha Ledger app
+// BIP32 derivation + Schnorr signing for the HCRN Ledger app
 
 #include "globals.h"
 
@@ -59,7 +59,7 @@ int derive_keypair(const bip32_path_t *path,
     return 0;
 }
 
-// ── x-only public key (BIP-340 / Shisha address) ─────────────────────────────
+// ── x-only public key (BIP-340 / HCRN address) ─────────────────────────────
 //
 // Extracts the 32-byte x coordinate from a (just-derived) compressed pubkey.
 // pubkey->W must be in compressed form after derive_keypair().
