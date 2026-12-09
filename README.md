@@ -16,7 +16,6 @@ that path name is legacy; the public product name is **HCRN Ledger App**.
 |------|--------|
 | Sync from private monorepo | `./scripts/sync_ledger_app_public.sh` |
 | GitHub Releases / `.hex` / sideload | **`v0.0.1-dev`** — Nano S+ `hcrn-ledger-nano_sp.hex` (+ `.elf`, `.sha256`). Unsigned sideload / developer mode only — **not** Ledger Live Store. Rebuild via Actions → `ledger-app-build`. |
-| Product notes | [Filament Hardware](https://heaviest-chain.netlify.app/Filament_Hardware.html) |
 
 ## Sync from the private monorepo (maintainers)
 
@@ -49,7 +48,7 @@ What `--apply` does:
 
 Requires Ledger’s BOLOS SDK (Docker builder recommended). Prefer building on a
 machine or VM you control — same isolation idea as
-[Build Filament in isolation](https://heaviest-chain.netlify.app/Build_Filament.html).
+[Build Filament in isolation](https://hcrn.net/Filament_Testnet.html).
 
 ```bash
 # Example (Nano S inside Ledger’s app-builder image):
